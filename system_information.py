@@ -6,11 +6,6 @@ import getpass
 import os
 import time
 
-
-# ============================================================
-# SYSTEM INFORMATION
-# ============================================================
-
 os_name = platform.system()
 os_release = platform.release()
 os_version = platform.version()
@@ -18,11 +13,6 @@ architecture = platform.architecture()[0]
 computer_name = platform.node()
 user_name = getpass.getuser()
 python_version = platform.python_version()
-
-
-# ============================================================
-# CPU INFORMATION
-# ============================================================
 
 cores = psutil.cpu_count(logical=False)
 threads = psutil.cpu_count(logical=True)
@@ -33,11 +23,6 @@ if frequency_info:
     frequency = frequency_info.current
 else:
     frequency = 0
-
-
-# ============================================================
-# GPU INFORMATION
-# ============================================================
 
 w = wmi.WMI()
 
@@ -53,11 +38,6 @@ for gpu in w.Win32_VideoController():
         vram_gb = gpu.AdapterRAM / (1024 ** 3)
 
     break
-
-
-# ============================================================
-# GPU USAGE
-# ============================================================
 
 def get_gpu_usage():
 
@@ -85,11 +65,6 @@ def get_gpu_usage():
         pass
 
     return None
-
-
-# ============================================================
-# GPU MEMORY
-# ============================================================
 
 def get_gpu_memory():
 
@@ -121,17 +96,7 @@ def get_gpu_memory():
 
     return None
 
-
-# ============================================================
-# DISK
-# ============================================================
-
 disk = psutil.disk_usage("C:\\")
-
-
-# ============================================================
-# NETWORK
-# ============================================================
 
 network = psutil.net_io_counters(pernic=True)
 
@@ -148,11 +113,6 @@ if "Wi-Fi" not in network:
 
 old_download = network["Wi-Fi"].bytes_recv
 old_upload = network["Wi-Fi"].bytes_sent
-
-
-# ============================================================
-# TERMINAL UI
-# ============================================================
 
 WIDTH = 70
 
@@ -177,11 +137,6 @@ def print_section(title):
     print(title)
     print("-" * WIDTH)
     print()
-
-
-# ============================================================
-# STATIC INFORMATION
-# ============================================================
 
 clear_screen()
 
@@ -239,11 +194,6 @@ print("LIVE MONITOR".center(WIDTH))
 print()
 print("=" * WIDTH)
 print()
-
-
-# ============================================================
-# LIVE MONITOR
-# ============================================================
 
 while True:
 
@@ -311,11 +261,6 @@ while True:
 
             gpu_memory_text = "N/A"
 
-
-        # ====================================================
-        # PROGRESS BARS
-        # ====================================================
-
         def bar(percent, length=20):
 
             filled = int(percent / 100 * length)
@@ -334,11 +279,6 @@ while True:
             gpu_bar = bar(gpu_usage)
         else:
             gpu_bar = "N/A"
-
-
-        # ====================================================
-        # DISPLAY
-        # ====================================================
 
         clear_screen()
 
